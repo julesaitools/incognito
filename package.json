@@ -1,0 +1,10 @@
+{
+  "name": "incognito",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Haalt persoonsgegevens uit tekst voordat je die in een AI-tool plakt. Draait volledig in de browser.",
+  "scripts": {
+    "test": "node --test test/incognito.test.js",
+    "build": "node scripts/build.js"
+  }
+}

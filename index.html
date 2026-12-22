@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>incognito: haal persoonsgegevens uit je tekst</title>
+<meta name="description" content="Vervang namen, adressen en nummers door codes voordat je tekst in een AI-tool plakt. Alles gebeurt in je eigen browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4f5f3'/%3E%3Cpath d='M6 9h20M6 23h13' stroke='%2366706b' stroke-width='3'/%3E%3Cpath d='M6 12.5h20v7H6z' fill='%23161a18'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kop">
+  <h1 class="merk">in<span>cognito</span></h1>
+  <div class="tabs" role="tablist" aria-label="Stap">
+    <button role="tab" id="tab-heen" aria-controls="paneel-heen" aria-selected="true">Anonimiseren</button>
+    <button role="tab" id="tab-terug" aria-controls="paneel-terug" aria-selected="false" tabindex="-1">Antwoord terugzetten</button>
+  </div>
+  <p class="belofte">Je tekst blijft in deze browser. Er wordt niets verstuurd of opgeslagen.</p>
+</header>
+
+<main>
+  <section id="paneel-heen" class="werkblad heen" role="tabpanel" aria-labelledby="tab-heen">
+    <div class="blad">
+      <div class="bladkop">
+        <h2><label for="invoer">Jouw tekst</label></h2>
+        <button type="button" class="knop stil" id="wissen" disabled>Alles wissen</button>
+      </div>
+      <textarea id="invoer" spellcheck="false" autocomplete="off" autocapitalize="off" data-gramm="false" data-lt-active="false" placeholder="Plak of typ hier je tekst, bijvoorbeeld een e-mail of gespreksverslag."></textarea>
+    </div>
+
+    <div class="blad">
+      <div class="bladkop">
+        <h2 id="uitvoer-kop">Zonder persoonsgegevens</h2>
+        <button type="button" class="knop hoofd" id="kopieer" disabled>Kopieer tekst</button>
+      </div>
+      <div id="uitvoer" class="tekst" role="region" aria-labelledby="uitvoer-kop" tabindex="0"></div>
+      <div id="leeg" class="leeg">
+        <p>Hier verschijnt je tekst met codes op de plek van namen, adressen en nummers. Zo:</p>
+        <p class="proef">Beste <span class="balk">[PERSOON_1]</span>, ik bel je op <span class="balk">[TELEFOON_1]</span>.</p>
+        <button type="button" class="knop" id="voorbeeld">Vul een voorbeeld in</button>
+      </div>
+    </div>
+
+    <aside class="zij" id="zij" aria-label="Controle" hidden>
+      <section id="twijfel-vak">
+        <h2>Controleer nog <span id="twijfel-aantal" class="aantal"></span></h2>
+        <p id="twijfel-uitleg"></p>
+        <ul id="twijfel" class="twijfels"></ul>
+      </section>
+      <section>
+        <h2>Zelf verbergen</h2>
+        <form id="eigen">
+          <label class="onzichtbaar" for="eigen-tekst">Woord of zin om te verbergen</label>
+          <input id="eigen-tekst" type="text" autocomplete="off" spellcheck="false" placeholder="Woord of zin">
+          <label class="onzichtbaar" for="eigen-cat">Soort gegeven</label>
+          <select id="eigen-cat"></select>
+          <button class="knop">Verberg</button>
+        </form>
+        <p class="hint" id="eigen-hint" role="status">Of selecteer een stuk in de rechtertekst.</p>
+      </section>
+      <section>
+        <h2>Gevonden</h2>
+        <ul id="soorten" class="soorten"></ul>
+        <p class="hint">Klik op een balk in de tekst om die ene toch te tonen.</p>
+      </section>
+    </aside>
+  </section>
+
+  <section id="paneel-terug" class="werkblad terug" role="tabpanel" aria-labelledby="tab-terug" hidden>
+    <div class="blad">
+      <div class="bladkop"><h2><label for="antwoord">Antwoord van de AI</label></h2></div>
+      <textarea id="antwoord" spellcheck="false" autocomplete="off" data-gramm="false" data-lt-active="false" placeholder="Plak hier het antwoord met codes zoals [PERSOON_1]."></textarea>
+    </div>
+    <div class="blad">
+      <div class="bladkop">
+        <h2 id="hersteld-kop">Met de echte gegevens</h2>
+        <button type="button" class="knop hoofd" id="kopieer-terug" disabled>Kopieer tekst</button>
+      </div>
+      <div id="hersteld" class="tekst" role="region" aria-labelledby="hersteld-kop" tabindex="0"></div>
+    </div>
+    <p id="terug-status" class="terugstatus" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Automatische herkenning mist soms iets, vooral ongewone namen en gegevens die alleen in combinatie herkenbaar zijn. Lees de tekst na voordat je hem deelt. Omdat jij de codes kunt terugzetten, heet dit in de AVG pseudonimiseren.</p>
+</footer>
+
+<div id="menu" class="menu" role="group" aria-label="Verberg als" hidden></div>
+<div id="melding" class="melding" role="status"></div>
+
+<script src="js/woorden.js"></script>
+<script src="js/incognito.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
